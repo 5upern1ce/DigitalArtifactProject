@@ -35,7 +35,7 @@ public class Game(){
                 enumState = completionState.completed;
                 break;
 
-            // If the main function allows a number out of the range, throw an error
+            // If the menu function allows a number out of the range, throw an error
             default:
                 throw new IllegalArgumentException("Number out of range (0-3)");
                 break;
