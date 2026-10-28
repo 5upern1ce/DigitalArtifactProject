@@ -12,7 +12,7 @@ public class Menu {
         System.out.println("What is the name of the game you want to record?");
         name = sc.nextLine();
         }while(name.isEmpty());
-
+        sc.close();
         return name;
     }
 
@@ -24,7 +24,7 @@ public class Menu {
         System.out.println("What is the platform this game is on?");
         name = sc.nextLine();
         }while(name.isEmpty());
-
+        sc.close();
         return name;
     }
 
@@ -36,7 +36,7 @@ public class Menu {
         System.out.println("What is your game status? \n1. Not Started \n2. Started \n3. Finished \n4. Completed/100%'d");
         state = sc.nextInt();
         }while(state<0 || state>3 );
-
+        sc.close();
         return state;
     }
 
