@@ -1,48 +1,44 @@
 package ToPlay;
 
-public class Game(){
-    
+import java.time.LocalDateTime;
+
+public class Game {
+
     // The "completionState" enum is to store how the user marked the game in their library
-    enum completionState{
+    public enum CompletionState {
         unstarted,
         started,
         finished,
         completed
     }
 
-    
     // This record is what will be stored in the JSON file
-    record gameRecord(String name, String platform, completionState state, LocalDateTime dateTime){
-        
+    public static record GameRecord(String name, String platform, CompletionState state, LocalDateTime dateTime) {
     }
-    
-    // This method is is how the user will interface with the gameRecord record
-    public static gameRecord createGameRecord(String name, String platform, int state){
-        completionState enumState = new completionState;
+
+    // This method is how the user will interface with the GameRecord record
+    public static GameRecord createGameRecord(String name, String platform, int state) {
+        CompletionState enumState;
 
         // Rationalises the numbers given into the function
-        switch(state){
-            case 0:
-                enumState = completionState.unstarted;
-                break;
+        switch (state) {
             case 1:
-                enumState = completionState.started;
+                enumState = CompletionState.unstarted;
                 break;
             case 2:
-                enumState = completionState.finished;
+                enumState = CompletionState.started;
                 break;
             case 3:
-                enumState = completionState.completed;
+                enumState = CompletionState.finished;
                 break;
-
-            // If the menu function allows a number out of the range, throw an error
+            case 4:
+                enumState = CompletionState.completed;
+                break;
             default:
-                throw new IllegalArgumentException("Number out of range (0-3)");
-                break;
-            
+                throw new IllegalArgumentException("Number out of range (1-4)");
         }
 
-        // Returns the information given into the function as well as the current date & time.
-        return new gameRecord(name, platform, enumState, LocalDateTime LocalDateTime.now());
+        // Returns the information given into the function as well as the current date and time.
+        return new GameRecord(name, platform, enumState, LocalDateTime.now());
     }
 }
