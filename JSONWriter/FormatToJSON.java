@@ -5,14 +5,11 @@ class FormatToJSON {
 
     }
 
-    public static String JSONAsString(KeyAndValue[] keyAndValue){
+    public static String JSONAsString(KeyAndValue keyAndValue){
         String returnString = "";
-        returnString +="{\n";
-        for(KeyAndValue knv: keyAndValue){
-            returnString +="\t\""+knv.key+"\":\""+knv.value+"\",\n";
-        }
-        returnString=returnString.substring(0, returnString.length() - 2);
-        returnString +="\n}";
+        // returnString +="\t{\n";
+        returnString +="\n\t\t\""+keyAndValue.key+"\":"+keyAndValue.value+",";
+        // returnString=returnString.substring(0, returnString.length() - 2);
         return returnString;
     }
 }
