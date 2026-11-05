@@ -41,7 +41,10 @@ public class JSONWriter {
             value+=" \n \t\t\t\"state\" : \""+state +"\",";
 
             // Set up the datetime section of the value
-            value+=" \n\t\t\t\"datetime\" : \"" + game.dateTime() + "\"\n\t\t}";
+            value+=" \n\t\t\t\"datetime\" : \"" + game.dateTime();
+
+            // Close the brackets for the key and value pair
+            value+="\"\n\t\t}";
 
             JSONString+=FormatToJSON.JSONAsString(new FormatToJSON.KeyAndValue(key, value));
         }
