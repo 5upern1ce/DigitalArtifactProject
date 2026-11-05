@@ -7,9 +7,10 @@ class FormatToJSON {
 
     public static String JSONAsString(KeyAndValue keyAndValue){
         String returnString = "";
-        // returnString +="\t{\n";
+
+        // Sets up the key and value pairs correctly 
         returnString +="\n\t\t\""+keyAndValue.key+"\":"+keyAndValue.value+",";
-        // returnString=returnString.substring(0, returnString.length() - 2);
+
         return returnString;
     }
 }
