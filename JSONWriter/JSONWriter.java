@@ -2,7 +2,7 @@ package JSONWriter;
 import java.util.ArrayList;
 
 public class JSONWriter {
-    public static void writeGameToJSON(ToPlay.Game.GameRecord[] gameList){
+    public static void writeGameToJSON(ArrayList<ToPlay.Game.GameRecord> gameList){
         String JSONString = "{\n\t\"games\":{";
         String key = "";
         String value = "";
