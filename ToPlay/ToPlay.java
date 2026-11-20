@@ -1,7 +1,9 @@
 package ToPlay;
 
 import java.util.ArrayList;
+import java.util.List;
 
+import JSONReader.JSONReader;
 import JSONWriter.JSONWriter;
 
 
@@ -16,6 +18,20 @@ public class ToPlay {
             gameArr.add(Menu.setUpNewRecord());
         }
         
-        JSONWriter.writeGameToJSON(gameArr);
+        if(!gameArr.isEmpty()){
+            JSONWriter.writeGameToJSON(gameArr);
+            try {
+                List<Game.GameRecord> games = JSONReader.readGames();
+                for (Game.GameRecord game : games) {
+                    String capState = game.state().toString();
+                    capState = capState.substring(0, 1).toUpperCase() + capState.substring(1);
+                    System.out.println(game.name() + " - " + game.platform() + "\n" + capState + " - " + game.dateTime().getDayOfMonth() + "/" + game.dateTime().getMonthValue() + "/" + game.dateTime().getYear() );
+                }
+            } catch (Exception e) {
+                System.out.println("An error occurred.");
+                e.printStackTrace();
+            }
+
+        }
     }
 }
