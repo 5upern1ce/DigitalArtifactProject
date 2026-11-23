@@ -1,12 +1,24 @@
 package ToPlay;
 
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Menu {
 
     private static final Scanner sc = new Scanner(System.in);
 
-    public static Game.GameRecord setUpNewRecord(){
+    public static ArrayList<Game.GameRecord> createGameRecordList(){
+        int i = numberOfGames();
+        ArrayList<Game.GameRecord> gameArray = new ArrayList<Game.GameRecord>();
+
+        for(int j = 1; j>=i; j++){
+            gameArray.add(setUpNewRecord());
+        }
+
+        return gameArray;
+    }
+
+    static Game.GameRecord setUpNewRecord(){
         String gameName = chooseGameName();
         String platformName = choosePlatformName();
         int state = chooseGameState();
