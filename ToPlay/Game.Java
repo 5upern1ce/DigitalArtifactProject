@@ -11,6 +11,7 @@ public class Game {
         finished,
         completed
     }
+    
 
     // This record is what will be stored in the JSON file
     public static record GameRecord(String name, String platform, CompletionState state, LocalDateTime dateTime) {
