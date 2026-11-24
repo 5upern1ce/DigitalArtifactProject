@@ -5,85 +5,89 @@ import java.util.ArrayList;
 
 public class Menu {
 
-    private static final Scanner sc = new Scanner(System.in);
+    // Shared scanner used to collect input from the user
+    private static final Scanner SC = new Scanner(System.in);
 
     public static ArrayList<Game.GameRecord> createGameRecordList(){
-        int i = numberOfGames();
-        ArrayList<Game.GameRecord> gameArray = new ArrayList<Game.GameRecord>();
+        // Create an empty list for the games
+        int numberOfGamesToAdd = numberOfGames();
+        ArrayList<Game.GameRecord> gameRecords = new ArrayList<Game.GameRecord>();
 
-        for(int j = 1; j>=i; j++){
-            gameArray.add(setUpNewRecord());
+        // Add each new game record 
+        for(int gameIndex = 0; gameIndex < numberOfGamesToAdd; gameIndex++){
+            gameRecords.add(setUpNewRecord());
         }
 
-        return gameArray;
+        return gameRecords;
     }
 
     static Game.GameRecord setUpNewRecord(){
-        String gameName = chooseGameName();
+        // Set up the GameRecord
+        String gameTitle = chooseGameName();
         String platformName = choosePlatformName();
-        int state = chooseGameState();
-        return Game.createGameRecord(gameName, platformName, state);
+        int gameStatus = chooseGameState();
+        return Game.createGameRecord(gameTitle, platformName, gameStatus);
     }
 
-    // Asks how many games the user would like to add and then returns that
+    // Ask how many games the user would like to add
     static int numberOfGames(){
-        int games;
+        int numberOfGames;
         
         do{
             System.out.println("How many games would you like to add?");
-            games = sc.nextInt();
-            sc.nextLine();
-            if (games<0 || games >100){
+            numberOfGames = SC.nextInt();
+            SC.nextLine();
+            if (numberOfGames < 0 || numberOfGames > 100){
                 System.out.println("Please enter a number greater than 0 and less than 100");
             }
-        }while(games<0 || games >100);
+        }while(numberOfGames < 0 || numberOfGames > 100);
 
-        return games;
+        return numberOfGames;
     }
-    // This function will take in the game name, deal with all the error handling and return it
+    // Read a non-empty game name and remove JSON-sensitive characters
     static String chooseGameName(){
-        String name;
-        // Asks for the name of the game until their input isn't empty
+        String gameName;
+        // Continue asking until the user enters a valid game name
         do{
         System.out.println("What is the name of the game you want to record?");
-        name = sc.nextLine();
-        if (name.isEmpty()){
+        gameName = SC.nextLine();
+        if (gameName.isEmpty()){
             System.out.println("Please enter a name");
         }
-        }while(name.isEmpty());
+        }while(gameName.isEmpty());
 
-        // Remove either the " or \ symbols to stop my JSON parser from breaking
-        name = name.replace("\"", "");
-        name = name.replace("\\", "");
+        // Remove characters that would break the JSON writer
+        gameName = gameName.replace("\"", "");
+        gameName = gameName.replace("\\", "");
 
-        return name;
+        return gameName;
     }
 
     static String choosePlatformName(){
-        String name;
-        // Asks for the name of the platform until their input isn't empty
+        String platformName;
+        // Continue asking until the user enters a non-empty platform name
         do{
         System.out.println("What is the platform this game is on?");
-        name = sc.nextLine();
-        }while(name.isEmpty());
+        platformName = SC.nextLine();
+        }while(platformName.isEmpty());
 
-        // Remove either the " or \ symbols to stop my JSON parser from breaking
-        name = name.replace("\"", "");
-        name = name.replace("\\", "");
+        // Remove characters that would break the JSON writer
+        platformName = platformName.replace("\"", "");
+        platformName = platformName.replace("\\", "");
 
-        return name;
+        return platformName;
     }
 
     static int chooseGameState(){
-        int state;
-        // Asks for the state of the game until their input isn't empty
+        int gameStatus;
+        // Continue asking until the user selects one of the four valid states
         do{
-        System.out.println("What is your game status? \n1. Not Started \n2. Started \n3. Finished \n4. Completed/100%'d");
-        state = sc.nextInt();
-        }while(state<1 || state>4 );
-        // Takes the enter key so it doesn't pass onto the next loop
-        sc.nextLine();
+        System.out.println("What is your game status? \n1. Not Started \n2. Started \n3. Finished \n4. Completed");
+        gameStatus = SC.nextInt();
+        }while(gameStatus < 1 || gameStatus > 4 );
+        // Clear the next line so the user doesn't have to double tap enter
+        SC.nextLine();
 
-        return state;
+        return gameStatus;
     }
 }
