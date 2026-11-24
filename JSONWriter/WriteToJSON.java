@@ -7,20 +7,22 @@ import java.nio.file.Paths;
 
 class WriteToJSON {
     public static void write(String convertedJSON){
-      File f = new File(ToPlay.ToPlay.path);
+      // Create the output directory if it does not already exist.
+      File file = new File(ToPlay.ToPlay.PATH);
 
-      if(!f.exists()){
+      if(!file.exists()){
         try{
-          Files.createDirectories(Paths.get(ToPlay.ToPlay.path));
+          Files.createDirectories(Paths.get(ToPlay.ToPlay.PATH));
         }catch (IOException e){
           System.out.println("An error occurred.");
           e.printStackTrace();
         }
       }
+        // Write the converted JSON data to the output file.
         try {
-          FileWriter myWriter = new FileWriter(ToPlay.ToPlay.path+"output.json");
-          myWriter.write(convertedJSON);
-          myWriter.close(); 
+          FileWriter writer = new FileWriter(ToPlay.ToPlay.PATH+"output.json");
+          writer.write(convertedJSON);
+          writer.close(); 
           System.out.println("Successfully wrote to the file.");
         } catch (IOException e) {
           System.out.println("An error occurred.");
