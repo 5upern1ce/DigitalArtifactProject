@@ -9,19 +9,11 @@ public class Menu {
     private static final Scanner SC = new Scanner(System.in);
 
     public static int chooseMode() {
-        int choice;
-        do {
-            System.out.println("Choices: \n1. Add to Game List \n2. ");
-            try {
-                choice = SC.nextInt();
-            } catch (Exception e) {
-                System.out.println("Please enter a valid integer");
-                // Gives a choice that is out of range to start the loop again
-                choice = 5;
-            }
-        } while (choice < 1 || choice > 4);
-
-        return choice;
+        System.out.println("\nWhat would you like to do?");
+        System.out.println("1. Add to Game List");
+        System.out.println("2. View Game List");
+        System.out.println("3. Exit");
+        return readNumber("Enter your choice: ", 1, 3);
     }
 
     public static ArrayList<Game.GameRecord> createGameRecordList() {
@@ -47,18 +39,7 @@ public class Menu {
 
     // Ask how many games the user would like to add
     static int numberOfGames() {
-        int numberOfGames;
-
-        do {
-            System.out.println("How many games would you like to add?");
-            numberOfGames = SC.nextInt();
-            SC.nextLine();
-            if (numberOfGames < 0 || numberOfGames > 100) {
-                System.out.println("Please enter a number greater than 0 and less than 100");
-            }
-        } while (numberOfGames < 0 || numberOfGames > 100);
-
-        return numberOfGames;
+        return readNumber("How many games would you like to add? (0-100): ", 0, 100);
     }
 
     // Read a non-empty game name and remove JSON-sensitive characters
@@ -96,15 +77,27 @@ public class Menu {
     }
 
     static int chooseGameState() {
-        int gameStatus;
-        // Continue asking until the user selects one of the four valid states
-        do {
-            System.out.println("What is your game status? \n1. Not Started \n2. Started \n3. Finished \n4. Completed");
-            gameStatus = SC.nextInt();
-        } while (gameStatus < 1 || gameStatus > 4);
-        // Clear the next line so the user doesn't have to double tap enter
-        SC.nextLine();
+        System.out.println("What is your game status?");
+        System.out.println("1. Not Started");
+        System.out.println("2. Started");
+        System.out.println("3. Finished");
+        System.out.println("4. Completed");
+        return readNumber("Enter the status number: ", 1, 4);
+    }
 
-        return gameStatus;
+    private static int readNumber(String prompt, int minimum, int maximum) {
+        while (true) {
+            System.out.print(prompt);
+            String input = SC.nextLine();
+            try {
+                int number = Integer.parseInt(input);
+                if (number >= minimum && number <= maximum) {
+                    return number;
+                }
+            } catch (NumberFormatException e) {
+                // Ask again below for invalid input.
+            }
+            System.out.println("Please enter a number from " + minimum + " to " + maximum + ".");
+        }
     }
 }
