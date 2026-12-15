@@ -4,7 +4,8 @@ import java.time.LocalDateTime;
 
 public class Game {
 
-    // The "completionState" enum is to store how the user marked the game in their library
+    // The "completionState" enum is to store how the user marked the game in their
+    // library
     public enum CompletionState {
         unstarted,
         started,
@@ -38,7 +39,8 @@ public class Game {
                 throw new IllegalArgumentException("Number out of range (1-4)");
         }
 
-        // Returns the information given into the function as well as the current date and time.
+        // Returns the information given into the function as well as the current date
+        // and time.
         return new GameRecord(name, platform, enumState, LocalDateTime.now());
     }
 }

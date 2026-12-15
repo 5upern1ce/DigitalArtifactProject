@@ -18,8 +18,12 @@ public class JSONReader {
 
     // Reads the games from the file pointed to in the FILEPATH variable
     public static List<Game.GameRecord> readGames() throws IOException{
+        return readGames(FILEPATH);
+    }
+
+    public static List<Game.GameRecord> readGames(Path filePath) throws IOException{
         try {
-            String json = Files.readString(FILEPATH);
+            String json = Files.readString(filePath);
             List<Game.GameRecord> games = new ArrayList<>();
     
             // Defines the Regular Expressions (RegEx) to split the keys
@@ -61,7 +65,7 @@ public class JSONReader {
     private static String getValue(String object, String key) {
         // Build a pattern that finds the requested key and its quoted string value.
         Pattern pattern = Pattern.compile(
-                "\"" + key + "\"\\s*:\\s*\"([^\"]*)\""
+                "\"" + key + "\"\\s*:\\s*\"((?:\\\\.|[^\"])*)\""
         );
 
         // Search the current JSON object for the requested field.
@@ -74,6 +78,17 @@ public class JSONReader {
             );
         }
 
-        return matcher.group(1);
+        return unescapeJson(matcher.group(1));
+    }
+
+    private static String unescapeJson(String value) {
+        return value
+                .replace("\\\"", "\"")
+                .replace("\\\\", "\\")
+                .replace("\\b", "\b")
+                .replace("\\f", "\f")
+                .replace("\\n", "\n")
+                .replace("\\r", "\r")
+                .replace("\\t", "\t");
     }
 }
